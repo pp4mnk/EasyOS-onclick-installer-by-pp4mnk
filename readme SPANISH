@@ -1,0 +1,145 @@
+Claro. Ese ZIP es **el proyecto fuente**. Para “montarlo” en Windows y obtener el `.exe`, haz esto:
+
+## 1. Descomprime el ZIP
+
+Botón derecho sobre:
+
+```text
+EasyOS_OneClick_Commercial_Project_by_pp4mnk.zip
+```
+
+Luego:
+
+```text
+Extraer todo...
+```
+
+Déjalo, por ejemplo, en:
+
+```text
+C:\EasyOS_OneClick_Commercial_Project_by_pp4mnk
+```
+
+---
+
+## 2. Instala .NET 8 SDK
+
+Busca en Google:
+
+```text
+.NET 8 SDK download
+```
+
+Descarga e instala el **SDK**, no solo el runtime.
+
+---
+
+## 3. Abre la carpeta del proyecto
+
+Entra en:
+
+```text
+C:\EasyOS_OneClick_Commercial_Project_by_pp4mnk
+```
+
+Ahí deberías ver:
+
+```text
+BUILD_RELEASE.bat
+EasyOS.OneClick.sln
+src
+docs
+installer
+branding
+```
+
+---
+
+## 4. Compila el programa
+
+Haz doble clic en:
+
+```text
+BUILD_RELEASE.bat
+```
+
+Se abrirá una ventana negra y compilará el proyecto.
+
+Cuando termine, el `.exe` estará en:
+
+```text
+src\EasyOS.OneClick.App\bin\Release\net8.0-windows\win-x64\publish\
+```
+
+El archivo será algo parecido a:
+
+```text
+EasyOS_Setup_by_pp4mnk.exe
+```
+
+---
+
+## 5. Prueba el programa
+
+Haz doble clic en:
+
+```text
+EasyOS_Setup_by_pp4mnk.exe
+```
+
+Windows te pedirá permisos de administrador.
+
+Aceptas.
+
+Verás el instalador:
+
+```text
+Welcome to EasyOS
+
+Install EasyOS — Keep Windows
+
+by pp4mnk
+```
+
+Tranquila: **no toca particiones ni borra nada**. Solo simula el proceso.
+
+---
+
+## 6. Crear instalador tipo setup
+
+Cuando ya tengas el `.exe`, instala **Inno Setup**.
+
+Después abre este archivo:
+
+```text
+installer\inno\EasyOS_OneClick_Setup.iss
+```
+
+Pulsa:
+
+```text
+Compile
+```
+
+Y generará un instalador tipo:
+
+```text
+EasyOS_Setup_by_pp4mnk.exe
+```
+
+Ese sería el archivo bonito para enseñar o distribuir.
+
+---
+
+## Orden resumido
+
+```text
+1. Descomprimir ZIP
+2. Instalar .NET 8 SDK
+3. Ejecutar BUILD_RELEASE.bat
+4. Probar el .exe generado
+5. Instalar Inno Setup
+6. Compilar EasyOS_OneClick_Setup.iss
+```
+
+Para enseñárselo a Barry, yo le mandaría el ZIP completo y también una captura/vídeo del instalador funcionando.

@@ -1,0 +1,466 @@
+Before the document, one clarification: the project we have built so far is a **professional proof-of-concept and architecture proposal**, not a production-ready installer. The document below reflects that accurately while presenting the long-term vision.
+
+# EasyOS OneClick Installer
+
+## Proposal for a Professional Windows Installer for EasyOS
+
+### by pp4mnk
+
+# Introduction
+
+During a discussion about making EasyOS more accessible to Windows users, a simple question emerged:
+
+**Why is installing EasyOS still much more complicated than installing Windows?**
+
+Today, a new user is expected to understand concepts such as:
+
+* ISO images
+* Bootable USB drives
+* BIOS / UEFI
+* GPT / MBR
+* Disk partitions
+* ext4
+* Frugal Installation
+* Working Partition
+* UUID
+* Bootloader configuration
+
+Most Windows users do not understand these concepts, and more importantly, **they should not need to** in order to install an operating system.
+
+From that idea, the **EasyOS OneClick Installer** project was born.
+
+---
+
+# Project Goal
+
+The goal is to create a Windows installer that allows anyone to install EasyOS as easily as installing any modern Windows application.
+
+The entire installation experience should be reduced to:
+
+```text
+Download
+
+↓
+
+Double-click
+
+↓
+
+Install EasyOS
+
+↓
+
+Restart
+
+↓
+
+Choose Windows or EasyOS
+```
+
+Nothing more.
+
+---
+
+# Design Philosophy
+
+The user should never have to answer technical questions about:
+
+* GPT
+* MBR
+* EFI
+* UUID
+* Frugal Installation
+* Working Partition
+* GRUB
+
+All of that complexity should remain hidden behind a simple interface.
+
+---
+
+# Main Concept
+
+Instead of downloading an ISO image, users would simply download:
+
+```text
+EasyOS_Setup.exe
+```
+
+Running it would display a clean Windows-style interface:
+
+```text
+Welcome to EasyOS
+
+Install EasyOS without removing Windows.
+
+[ Install EasyOS ]
+```
+
+---
+
+# Proposed Installation Flow
+
+## Step 1
+
+Automatically detect Windows.
+
+```text
+Windows 11 detected
+```
+
+---
+
+## Step 2
+
+Automatically detect the installation disk.
+
+```text
+Samsung SSD 1 TB
+```
+
+---
+
+## Step 3
+
+Choose how much space EasyOS should use with a simple slider.
+
+```text
+Windows ███████████████
+
+EasyOS ████
+```
+
+The user only decides how much disk space should be reserved for EasyOS.
+
+---
+
+## Step 4
+
+The installer automatically:
+
+* downloads the latest EasyOS release
+* verifies its integrity
+* prepares the installation
+
+---
+
+## Step 5
+
+The computer restarts.
+
+Instead of loading Windows immediately, it boots into a minimal EasyOS installation environment.
+
+---
+
+## Step 6
+
+The Linux-side installer automatically performs:
+
+* NTFS resizing
+* EasyOS partition creation
+* EasyOS installation
+* Bootloader configuration
+* Windows boot preservation
+
+No manual intervention is required.
+
+---
+
+## Step 7
+
+After installation the boot menu displays:
+
+```text
+EasyOS
+
+Windows
+```
+
+The user simply chooses which operating system to start.
+
+---
+
+# Safe Installation Philosophy
+
+Windows should **never** be removed during the initial installation.
+
+The installer always keeps Windows intact.
+
+Later, from inside EasyOS, an optional feature could allow the user to choose:
+
+```text
+Use Entire Disk
+
+Remove Windows
+```
+
+Only after explicit confirmation.
+
+---
+
+# Proposed Architecture
+
+The project is divided into two independent components.
+
+## Windows Application
+
+Responsibilities:
+
+* Modern graphical interface
+* Hardware detection
+* Windows detection
+* Disk detection
+* Safety checks
+* EasyOS download
+* Installation planning
+* Preparing the reboot
+
+No partition changes are performed while Windows is running.
+
+---
+
+## EasyOS Installation Environment
+
+After rebooting:
+
+Responsibilities:
+
+* Resize NTFS safely
+* Create EasyOS partition
+* Install EasyOS
+* Configure the bootloader
+* Preserve Windows
+
+This approach is considerably safer than attempting to modify the active Windows system partition from within Windows itself.
+
+---
+
+# Development Progress
+
+Several stages have already been designed.
+
+## Phase 1
+
+User interface prototype.
+
+Includes:
+
+* Welcome screen
+* OneClick workflow
+* "Keep Windows" installation mode
+
+---
+
+## Phase 2
+
+System detection architecture.
+
+Includes:
+
+* Windows detection
+
+* Disk detection
+
+* Framework prepared for:
+
+* GPT
+
+* MBR
+
+* Secure Boot
+
+* BitLocker
+
+---
+
+## Professional Project Foundation
+
+Both phases were later merged into a structured professional project.
+
+The current project includes:
+
+```text
+Windows Forms Application
+
+↓
+
+System Detection
+
+↓
+
+Installation Planner
+
+↓
+
+Simulated Installation Engine
+
+↓
+
+Logging System
+
+↓
+
+Recovery Architecture
+
+↓
+
+Downloader Architecture
+
+↓
+
+Boot Architecture
+
+↓
+
+Technical Documentation
+
+↓
+
+Visual Studio Solution
+
+↓
+
+Inno Setup Packaging
+```
+
+---
+
+# Safety
+
+The current version is intentionally safe.
+
+It does **not**:
+
+* modify partitions
+* install a bootloader
+* change Windows
+* modify boot entries
+
+All installation operations are currently simulated.
+
+This allows the interface, workflow and architecture to be developed before implementing any low-level disk operations.
+
+---
+
+# Current Status
+
+The project currently contains:
+
+* Visual Studio solution
+* C# source code
+* Modular architecture
+* Installation workflow
+* Logging framework
+* Recovery architecture
+* Documentation
+* Build scripts
+* Windows installer layout
+* Branding
+
+```text
+EasyOS OneClick Installer
+
+by pp4mnk
+```
+
+---
+
+# Future Development
+
+## Downloader
+
+Automatically download the latest EasyOS release.
+
+---
+
+## Checksum Verification
+
+Verify image integrity before installation.
+
+---
+
+## Boot Preparation
+
+Prepare a temporary boot environment.
+
+---
+
+## Linux Installer
+
+Develop the minimal EasyOS installer responsible for:
+
+* resizing Windows
+* creating partitions
+* copying EasyOS
+* configuring the bootloader
+
+---
+
+## Recovery System
+
+Complete recovery and rollback support.
+
+---
+
+## Localization
+
+Multi-language support.
+
+---
+
+## Digital Signing
+
+Production-ready executable with code signing.
+
+---
+
+# Final Objective
+
+The ultimate goal is to allow any Windows user to install EasyOS without any previous Linux knowledge.
+
+The ideal installation experience should simply be:
+
+```text
+Download
+
+↓
+
+Click
+
+↓
+
+Restart
+
+↓
+
+Enjoy EasyOS
+```
+
+without ever needing to understand Linux installation terminology.
+
+---
+
+# Vision
+
+EasyOS is already an innovative operating system with unique features such as portability, containers, snapshots and lightweight design.
+
+However, many potential users never experience those advantages because the installation process appears too technical.
+
+EasyOS OneClick Installer aims to remove that barrier.
+
+It does not replace the traditional EasyOS installer.
+
+Instead, it provides an additional, beginner-friendly installation path while preserving the flexibility and power of the existing installation methods for advanced users.
+
+---
+
+# Project Motto
+
+> **EasyOS should be easy before it even boots.**
+
+---
+
+**EasyOS OneClick Installer**
+
+**Concept, user experience proposal and project architecture**
+
+**by pp4mnk**
